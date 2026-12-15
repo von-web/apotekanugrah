@@ -1,76 +1,85 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
- <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
- <title>MedikaCore POS — Sistem Manajemen & Operasional Apotik Privat (Real-Time)</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedikaCore POS — Sistem Manajemen & Operasional Apotik Privat (Real-Time)</title>
 
- <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
- <!-- Tailwind CSS CDN -->
- <script src="https://cdn.tailwindcss.com"></script>
- <script>
- tailwind.config = {
- theme: {
- extend: {
- fontFamily: {
- sans: ['"Plus Jakarta Sans"', 'sans-serif'],
- mono: ['"JetBrains Mono"', 'monospace'],
- },
- colors: {
- medical: {
- 50: '#ecfdf5',
- 100: '#d1fae5',
- 200: '#a7f3d0',
- 500: '#10b981',
- 600: '#059669',
- 700: '#047857',
- 800: '#065f46',
- 900: '#064e3b',
- }
- }
- }
- }
- }
- </script>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            colors: {
+              medical: {
+                50: '#ecfdf5',
+                100: '#d1fae5',
+                200: '#a7f3d0',
+                500: '#10b981',
+                600: '#059669',
+                700: '#047857',
+                800: '#065f46',
+                900: '#064e3b',
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
 
- <!-- React 18 & ReactDOM 18 UMD -->
- <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
- <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
- <!-- Babel Standalone for JSX in Single HTML -->
- <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- React 18 & ReactDOM 18 UMD -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 
- <!-- Firebase App & Realtime Database Compat SDK -->
- <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
- <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <!-- Firebase App & Realtime Database Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
- <!-- Lenis Smooth Scroll -->
- <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
- <!-- GSAP & ScrollTrigger -->
- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
- <!-- Framer Motion UMD -->
- <script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+  <!-- Framer Motion UMD -->
+  <script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
 
-
- <!-- Custom Application Styles -->
- <link rel="stylesheet" href="style.css" />
+  <!-- Custom Application Styles -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
- <div id="root"></div>
+  <div id="root"></div>
 
- <!-- Core Configuration, Utilities & Seed Data (Vanilla JS) -->
- <script src="firebase-config.js"></script>
- <script src="utils.js"></script>
- <script src="seed-data.js"></script>
+  <script>
+    if (!window.React || !window.ReactDOM) {
+      document.getElementById('root').innerHTML =
+        '<div style="max-width:480px;margin:60px auto;padding:24px;font-family:sans-serif;background:#fff;border:1px solid #e2e8f0;border-radius:16px;text-align:center;">' +
+        '<h2 style="margin:0 0 8px;color:#0f172a;">Koneksi Internet Diperlukan</h2>' +
+        '<p style="margin:0;color:#475569;font-size:14px;line-height:1.6;">Library tampilan (React & Tailwind CDN) belum termuat. Pastikan laptop terhubung ke internet lalu muat ulang halaman (F5 / Ctrl+R).</p>' +
+        '</div>';
+    }
+  </script>
 
- <!-- React UI Components & Main Application (JSX via Babel Standalone) -->
- <script type="text/babel" src="components.js"></script>
- <script type="text/babel" src="app.js"></script>
+  <!-- Core Configuration, Utilities & Seed Data -->
+  <script src="firebase-config.js"></script>
+  <script src="utils.js"></script>
+  <script src="seed-data.js"></script>
+
+  <!-- React UI Components & Main Application (Native JS — Bebas Error CORS file://) -->
+  <script src="components.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
